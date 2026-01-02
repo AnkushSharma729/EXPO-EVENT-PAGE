@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EXPO EVENT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .hero-full {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  background: rgba(0, 0, 0, 0.45); /* dark overlay */
+}
+
+.hero-overlay h1 {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+.hero-overlay a {
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: white;
+  color: black;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: rgb(247, 246, 246);
+    }
+
+
+    /* ===== DARK THEME ===== */
+  body.dark {
+    background-color: #0f172a;
+    color: #e5e7eb;
+  }
+
+  body.dark .bg-light {
+    background-color: #111827 !important;
+  }
+
+  body.dark .card {
+    background-color: #1f2933;
+    color: #e5e7eb;
+  }
+
+  body.dark .text-muted {
+    color: #9ca3af !important;
+  }
+
+  body.dark footer {
+    background-color: #020617 !important;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .delay-1 { animation-delay: 0.3s; }
+  .delay-2 { animation-delay: 0.6s; }
+  .delay-3 { animation-delay: 0.9s; }
+
+  /* Toggle Button */
+  .theme-btn {
+    cursor: pointer;
+  }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#">EXPO EVENT</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#features">Highlights</a></li>
+        <li class="nav-item"><a class="nav-link" href="#speakers">Speakers</a></li>
+        <li class="nav-item">
+          <a class="nav-link btn btn-outline-light ms-lg-3 px-3" href="#tickets">Tickets</a>
+        </li>
+        <li class="nav-item ms-lg-3">
+  <button class="btn btn-outline-light theme-btn" onclick="toggleTheme()">
+    🌙 Dark
+  </button>
+</li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero-full">
+
+  <img src="hero-image.jpg.jpg" class="hero-bg" alt="Event Image">
+
+    <div class="hero-content">
+      <h1 class="display-4 fw-bold">EXPO EVENT 2026</h1>
+      <p class="lead mt-3">AR • VR • XR Conference & Expo</p>
+      <p>02 – 04 February | Singapore Expo</p>
+      <a href="#tickets" class="btn btn-light btn-lg mt-3">Register Now</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="py-5">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-3">About EXPO EVENT</h2>
+    <p class="text-muted">
+      EXPO EVENT is a premier immersive technology conference that brings
+      together developers, creators, enterprises, and investors to explore
+      the future of AR, VR, and XR technologies.
+    </p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="bg-light py-5">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-3">
+        <h2 class="fw-bold">2000+</h2>
+        <p class="text-muted">Attendees</p>
+      </div>
+      <div class="col-md-3">
+        <h2 class="fw-bold">100+</h2>
+        <p class="text-muted">Speakers</p>
+      </div>
+      <div class="col-md-3">
+        <h2 class="fw-bold">80+</h2>
+        <p class="text-muted">Exhibitors</p>
+      </div>
+      <div class="col-md-3">
+        <h2 class="fw-bold">3 Days</h2>
+        <p class="text-muted">Conference</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section id="features" class="py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Event Highlights</h2>
+    <div class="row g-4">
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+          <div class="card-body">
+            <h5 class="fw-bold">Keynote Sessions</h5>
+            <p class="text-muted">Learn from global XR leaders and innovators.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+          <div class="card-body">
+            <h5 class="fw-bold">Live Demos</h5>
+            <p class="text-muted">Experience cutting-edge AR & VR technologies.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card h-100 shadow-sm text-center">
+          <div class="card-body">
+            <h5 class="fw-bold">Networking</h5>
+            <p class="text-muted">Connect with founders, developers, and investors.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SPEAKERS -->
+<section id="speakers" class="bg-light py-5">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Featured Speakers</h2>
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+          <img src="https://via.placeholder.com/300" class="card-img-top">
+          <div class="card-body">
+            <h6 class="fw-bold">Speaker Name</h6>
+            <p class="text-muted small">CEO, Tech Company</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="card shadow-sm text-center">
+          <img src="https://via.placeholder.com/300" class="card-img-top">
+          <div class="card-body">
+            <h6 class="fw-bold">Speaker Name</h6>
+            <p class="text-muted small">Founder, Startup</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TICKETS -->
+<section id="tickets" class="py-5 text-center">
+  <div class="container">
+    <h2 class="fw-bold mb-3">Get Your Tickets</h2>
+    <p class="text-muted">Early bird & VIP passes available now</p>
+    <a href="#" class="btn btn-primary btn-lg">Buy Tickets</a>
+  </div>
+</section>
+
+<!--card-->
+<div class="card h-100 shadow-sm text-center fade-up delay-1">
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center py-4">
+  <p class="mb-1">contact@expoevent.com</p>
+  <small>© 2026 EXPO EVENT</small>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function toggleTheme() {
+    document.body.classList.toggle("dark");
+  }
+</script>
+
+</body>
+</html>
